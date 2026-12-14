@@ -86,13 +86,13 @@ def fig_per_pool():
 
 def fig_vs_office():
     pools = pd.read_csv(cfg.P6_DATA / f"pools_{REF}.csv")
-    fig, ax = plt.subplots(figsize=(7.5, 4))
+    fig, ax = plt.subplots(figsize=(9, 4.8))
     for a in ALGOS:
         ax.scatter(100 * pools[f"office_share_{a}"], pools[f"mg_{a}"], s=12 + 2.2 * pools[f"rrhs_{a}"],
                    color=AC[a], alpha=0.75, label=AL[a], zorder=3, edgecolor="white", lw=0.5)
     ax.axhline(1, color=INK2, lw=0.8)
     ax.set_xlabel("office share of the RRH peaks in the pool [%]"); ax.set_ylabel("multiplexing gain of the pool")
-    ax.legend(fontsize=7.5, loc="lower right")
+    ax.legend(fontsize=7.5, loc="upper left")
     ax.set_title(f"Gain of each pool against its office share, K = {S['cases'][REF]['K']} "
                  "(marker size = number of RRHs)", loc="left", fontsize=10)
     save(fig, "fig03_mg_vs_office.png")
