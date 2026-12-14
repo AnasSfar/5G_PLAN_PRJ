@@ -1,0 +1,62 @@
+WEEK 5 - TASK 6: MULTIPLEXING GAIN
+==================================
+Goal (task #6, no further instructions; thesis sections 3.2.4 and 3.3.6): measure how much baseband
+capacity the C-RAN saves because the RRHs of a pool do not peak at the same hour, for the assignments of
+phases 1 and 2, and add an assignment that maximises this gain. Branch phase6-multiplexing-gain.
+Report: reports/week5_report_task6.docx.
+
+
+1. NEW FILES
+------------
+  python/config.py         phase-6 block added at the end: output folders, Maximise MG colour/label,
+                           thesis table 4.6 values
+  python/p6_lib.py         gain per pool and network gain, Maximise MG algorithm
+  python/16_mux_gain.py    four assignments x K = 19 / 8 / 25, gains, capacity saved, checks
+                           -> phase6/data/assignment_<case>.csv, pools_<case>.csv, summary.json
+  python/17_p6_figures.py  fig01..fig04 -> phase6/figures/
+Run from python/ after phase 2 (13_traffic.py must have been run):
+  python 16_mux_gain.py && python 17_p6_figures.py      (about 10 s)
+
+
+2. DECISIONS AND REASONS
+------------------------
+- Definition (thesis eq. 3.20, 3.21, from [ChHC14]): gain of pool p = sum of the 24 h peaks of its RRHs /
+  24 h peak of the pool; network gain = sum of all RRH peaks / sum of the pool peaks. Capacity saved vs one
+  BBU per site = 1 - 1/G. Traffic in MBph (phase 2), 24 hourly samples.
+- Processing gain and total gain in GOPS (eq. 3.22, 3.23) not computed: phase 2 decided not to use GOPS.
+- Scenario = phase 2: 200 RRHs (120 residential, 30 office, 50 mixed), RTT <= 200 us, K = 19 / 8 / 25,
+  no pool capacity limit. The three phase-2 assignments are rebuilt with the same functions (p2_lib).
+- Upper bound: all RRHs in one pool -> 27,432,000 / 22,094,572 = 1.242. No assignment can exceed it.
+- Check: same profile for every RRH (all residential / all office) -> gain 1.000 for every assignment. OK.
+- Maximise MG (simplified thesis 3.3.6): 1st iteration = single-option RRHs (none at 200 us); then the pool
+  with the lowest 24 h peak load (ties: fewest RRHs) takes the unassigned reachable RRH that gives it the
+  highest gain (ties: nearest). The thesis serves the pool with the LOWEST GAIN first: implemented too
+  (pick="mg"), but without a capacity limit it sends 98 RRHs to one pool (gain 1.235, load CV 2.57 at
+  16:00), so the least-loaded-pool rule is adopted. Result kept in summary.json "maxmg_lowest_mg_rule".
+
+
+3. RESULTS (reference K = 19)
+-----------------------------
+                          only distance   bal. traffic   bal. RRHs   Maximise MG
+  network gain            1.140           1.196          1.198       1.232
+  gain per pool mean/std  1.10 / 0.13     1.22 / 0.13    1.21 / 0.15 1.23 / 0.10
+  gain per pool min-max   1.00 - 1.45     1.03 - 1.40    1.06 - 1.54 1.08 - 1.47
+  pool capacity [MBph]    24,073,098      22,945,140     22,898,092  22,262,884
+  capacity saved          12.2 %          16.4 %         16.5 %      18.8 %
+  load CV at 16:00        1.11            0.04           0.26        0.15
+  RRHs per pool           2 - 33          7 - 15         10 - 11     4 - 16
+  mean distance / RTT     2.0 km / 20 us  10.2 / 102     7.5 / 75    6.9 / 69
+- Thesis (Porto, table 4.6): 1.22 / 1.28 / 1.31 (no RRH-count balancing). Same order, ours 0.06-0.08
+  lower: 43 % office cells in the thesis vs 15 % of our RRHs (office = 14 % of the peak traffic,
+  residential 63 %, mixed 23 %).
+- Delay only: 7 of 19 pools have gain 1.00 (outer pools, residential only). P01 (business centre,
+  17 residential + 15 office) has 1.36.
+- Gain of a pool grows with its office share up to about 20-35 %, then stops rising (fig03).
+- K: few (8) pools 1.19 - 1.24, Maximise MG reaches the one-pool bound 1.242 (every pool peaks at 22:00);
+  many (25) pools 1.14 - 1.21. Maximise MG is the best in all cases, with shorter links than the balancing.
+
+
+4. OPEN POINTS
+--------------
+- Traffic modelled from technologies and land use, not measured: the gain depends on the office share.
+- Cost comparison (thesis 3.2.5, boards reduced by 1/G) not done.

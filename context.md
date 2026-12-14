@@ -123,6 +123,21 @@ Details: `week4.txt`.
   about 1,084 sites for 900 km2 vs 1,134 real 5G sites.
 - **Check:** with the 5g-tools NR example inputs the sheet gives the same margin (+3.77 dB).
 
+## Task 6: multiplexing gain (week 5, done)
+
+No instructions besides the title "Task #6: Multiplexing Gain"; follows thesis sections 3.2.4 and 3.3.6.
+Branch `phase6-multiplexing-gain`. Code: `python/16_mux_gain.py`, `17_p6_figures.py` + `p6_lib.py`; parameters in
+the phase-6 block of `python/config.py`; outputs in `phase6/`. Details: `week5.txt`. Report: `reports/week5_report_task6.docx`.
+
+- **Definition:** gain of a pool = sum of its RRH peaks / pool peak (24 h); network = sum of all RRH peaks / sum of
+  pool peaks; capacity saved = 1 - 1/G. GOPS gains not computed.
+- **Maximise MG (new):** single-option RRHs first; then the least-loaded pool (24 h peak) takes the reachable RRH
+  that gives it the highest gain. The thesis rule (lowest-gain pool first) piles 98 RRHs in one pool without a
+  capacity limit, so it is only kept as a comparison.
+- **Numbers (K = 19):** network gain 1.14 (delay only) / 1.20 (traffic) / 1.20 (RRHs) / 1.23 (Maximise MG);
+  one-pool bound 1.24; capacity saved 12.2 -> 18.8 %; Maximise MG mean distance 6.9 km, load CV 0.15.
+  Thesis: 1.22 / 1.28 / 1.31 (more office cells). K = 8 gives higher gains (Maximise MG = 1.242, the bound).
+
 ## Next steps
 
 Phase 1, still open:
@@ -137,6 +152,10 @@ Phase 3:
 - [ ] Open the workbook in Excel once, check the layout and save it (stores computed values).
 - [x] Week 4 report: `reports/week4_report_phase3.docx` (figure in `phase3/figures/`).
 - [ ] Phase-2 and phase-3 sections of `report.txt`.
+
+Task 6:
+- [x] Gains of the existing assignments, Maximise MG algorithm, K cases, week 5 report.
+- [ ] Task-6 section of `report.txt`.
 
 Every week:
 - [ ] Weekly report, and `report.txt` updated (phase-2 section still missing in `report.txt`).

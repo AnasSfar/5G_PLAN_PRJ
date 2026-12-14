@@ -179,3 +179,28 @@ K_REFERENCE = "normal"
 ALGO_COLORS = {"delay": "#6b6259", "traffic": "#c2410c", "count": "#7b4bb3"}
 ALGO_LABELS = {"delay": "Only distance (minimise delay)", "traffic": "Load balancing, traffic",
                "count": "Load balancing, number of RRHs"}
+
+
+# =====================================================================================================
+# PHASE 6 - MULTIPLEXING GAIN (task #6, thesis sections 3.2.4 and 3.3.6)
+# 16_mux_gain.py and 17_p6_figures.py only read these. Input: the phase-2 traffic (phase2/data/rrh_traffic.csv)
+# and the same scenario and K cases as phase 2.
+# =====================================================================================================
+PHASE6 = ROOT / "phase6"
+P6_DATA = PHASE6 / "data"
+P6_FIG = PHASE6 / "figures"
+for d in (PHASE6, P6_DATA, P6_FIG):
+    d.mkdir(parents=True, exist_ok=True)
+
+# Multiplexing gain of pool p (thesis eq. 3.20) = sum of the 24 h peaks of its RRHs / 24 h peak of the pool;
+# network gain (eq. 3.21) = sum of all RRH peaks / sum of the pool peaks. The 24 hours of the day are used.
+# Maximise MG algorithm (simplified thesis 3.3.6): RRHs with one possible pool first; then, repeatedly, the pool
+# with the lowest 24 h peak load (ties -> fewest RRHs) takes, among the unassigned RRHs that can reach it, the
+# one that gives it the highest gain (ties -> nearest RRH). The thesis serves the pool with the lowest gain
+# first; that rule is also run for comparison (summary.json "maxmg_lowest_mg_rule"), but alone it sends most
+# RRHs to one pool.
+ALGO_COLORS["maxmg"] = "#0f766e"
+ALGO_LABELS["maxmg"] = "Maximise multiplexing gain"
+# Thesis Table 4.6 (Porto, 4G DL traffic, 19 pools): network gain, mean, std, max, min per pool.
+THESIS_MG = {"delay": (1.22, 1.22, 0.14, 1.52, 1.00), "traffic": (1.28, 1.28, 0.05, 1.37, 1.20),
+             "maxmg": (1.31, 1.31, 0.04, 1.39, 1.25)}

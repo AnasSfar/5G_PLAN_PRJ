@@ -58,6 +58,18 @@ phase-2 block at the end of `python/config.py` (`BALANCE_HOUR`, `K_CASES`, `PEAK
 Open `phase3/5G_link_budget.xlsx` in Excel: no Python needed. Edit the blue cells on a yellow
 background; margin, maximum range and cell radius update by themselves. Values and results: `week4.txt`.
 
+## 2d. Task 6: multiplexing gain (no internet needed)
+
+Run after phase 2 (it reads `phase2/data/rrh_traffic.csv` and `traffic.json`):
+
+```bash
+cd python
+python 16_mux_gain.py      # gain per pool and network gain: only distance, 2 balancings, Maximise MG; K = 19 / 8 / 25
+python 17_p6_figures.py    # figures fig01..fig04
+```
+
+Results go to `phase6/data/` and `phase6/figures/`. Decisions and results: `week5.txt`.
+
 ## 3. Changing the scenario
 
 Every parameter is in the phase-1 block at the end of `python/config.py`. Edit it, then run steps 07 to 11 again.

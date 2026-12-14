@@ -5,12 +5,13 @@ We design a Cloud Radio Access Network: choose how many BBU pools to build and w
 RRH stays within the maximum fronthaul delay while load and traffic stay balanced. The method
 follows the reference thesis in `docs/`.
 
-The project has three phases:
+The project has these phases:
 1. **Scenario and delay:** build the real RRH dataset (done, week 1), then place K BBU pools and assign RRHs within the delay limit (done, week 2: 19 pools, see `week2.txt`).
 2. **Load balancing:** rebalance the RRH-to-pool assignment using 24 h traffic profiles (residential, office, mixed), by traffic load and by number of RRHs, then compare with the delay-only assignment (done, week 3, see `week3.txt`).
    Instructions: `docs/Project review_phase2_RRH_balancing_and_load_balancing.pdf`.
 3. **5G link budget:** an Excel 5G NR link budget with every parameter explained, `phase3/5G_link_budget.xlsx` (week 4, see `week4.txt`; due 30 November 2026).
    Instructions: `phase3/5G_link_budget.pdf`.
+4. **Task 6, multiplexing gain:** capacity saved by sharing the baseband in pools, for every assignment, plus a Maximise Multiplexing Gain algorithm (week 5, see `week5.txt`).
 
 Scenario: a 30 × 30 km box over Madrid, centred on the Santiago Bernabéu stadium (40.4531 N, 3.6883 W).
 The real base stations come from Infoantenas, the official Spanish government portal.
@@ -56,6 +57,8 @@ band rules) are in `python/config.py`.
 | `13_traffic.py` | Phase 2: 24 h profiles, traffic of every RRH, network load, peak hour | `phase2/data/rrh_traffic.csv`, `traffic.json`, fig01-02 |
 | `14_balancing.py` | Phase 2: delay only vs traffic balancing vs RRH-count balancing, for K = 19 / 8 / 25 | `phase2/data/assignment_*.csv`, `pools_*.csv`, `summary.json` |
 | `15_p2_figures.py` | Phase 2: figures fig03..fig10 | `phase2/figures/fig*.png` |
+| `16_mux_gain.py` | Task 6: multiplexing gain of the four assignments (incl. Maximise MG), K = 19 / 8 / 25 | `phase6/data/assignment_*.csv`, `pools_*.csv`, `summary.json` |
+| `17_p6_figures.py` | Task 6: figures fig01..fig04 | `phase6/figures/fig*.png` |
 
 Phase 1 (about 10 s, no internet): `python 07_scenario.py && python 08_min_delay.py && python 09_figures.py && python 10_robustness.py && python 11_maps.py`.
 Then, with internet, `python 12_basemap_figures.py` (options `--basemap grey|osm|satellite`) for static map PNGs.
